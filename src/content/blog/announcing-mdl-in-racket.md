@@ -5,12 +5,6 @@ pubDate: 2026-11-30
 tag: "Announcement"
 ---
 
----
-title: "Announcing MDL-in-Racket: Bringing Historical MDL and Mainframe Zork Back to Life"
-description: "Introducing an open-source language preservation project that implements historical MDL in Racket and executes a reconstruction of MIT's December 1977 Zork."
-pubDate: 2026-11-30
-tag: "Announcement"
----
 
 For nearly half a century, *Zork* has stood as a landmark of interactive storytelling. Most players know it through the commercial trilogy released by Infocom between 1980 and 1982. Its origins, however, lie in a very different computing environment: MIT's DEC PDP-10 mainframe computers of the 1970s.
 
