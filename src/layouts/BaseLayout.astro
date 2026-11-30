@@ -1,0 +1,172 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const {
+  title,
+  description = 'News, history, and plain-English documentation for MDL-in-Racket and its support for the original Zork gamefiles.',
+} = Astro.props;
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title} — MDL-in-Racket</title>
+    <style is:global>
+      :root {
+        --bg: #f8f6f1;
+        --surface: #ffffff;
+        --text: #1f1f1c;
+        --muted: #5c5b55;
+        --accent: #2c5e3b;
+        --border: #e2dfd7;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #141614;
+          --surface: #1c1f1c;
+          --text: #e8e6df;
+          --muted: #a3a198;
+          --accent: #6bbf82;
+          --border: #2c302c;
+        }
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: Georgia, 'Times New Roman', serif;
+        background: var(--bg);
+        color: var(--text);
+        line-height: 1.7;
+      }
+
+      .container {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 0 1.25rem;
+      }
+
+      header {
+        border-bottom: 1px solid var(--border);
+        padding: 1.5rem 0;
+        margin-bottom: 2.5rem;
+      }
+
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+
+      .site-title {
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 1.15rem;
+        font-weight: 700;
+        text-decoration: none;
+        color: var(--text);
+      }
+
+      .nav-links {
+        display: flex;
+        gap: 1.25rem;
+        font-family: system-ui, -apple-system, sans-serif;
+        font-size: 0.95rem;
+      }
+
+      a {
+        color: var(--accent);
+        text-decoration-thickness: 1px;
+        text-underline-offset: 3px;
+      }
+
+      a:hover {
+        opacity: 0.85;
+      }
+
+      h1, h2, h3 {
+        line-height: 1.25;
+        margin-top: 2rem;
+      }
+
+      h1 {
+        font-size: 2rem;
+        margin-top: 0;
+      }
+
+      .meta {
+        font-family: system-ui, -apple-system, sans-serif;
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+
+      .tag {
+        display: inline-block;
+        font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+        font-size: 0.75rem;
+        padding: 0.15rem 0.5rem;
+        border: 1px solid var(--border);
+        border-radius: 4px;
+        margin-right: 0.5rem;
+        color: var(--accent);
+      }
+
+      blockquote {
+        margin: 1.5rem 0;
+        padding: 0.75rem 1.25rem;
+        border-left: 3px solid var(--accent);
+        background: var(--surface);
+        font-style: italic;
+      }
+
+      footer {
+        margin-top: 4rem;
+        padding: 2rem 0;
+        border-top: 1px solid var(--border);
+        font-family: system-ui, -apple-system, sans-serif;
+        font-size: 0.85rem;
+        color: var(--muted);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="container">
+        <nav>
+          <a href={`${base}/`} class="site-title">&gt; MDL-in-Racket</a>
+          <div class="nav-links">
+            <a href={`${base}/`}>Journal</a>
+            <a href={`${base}/about`}>About</a>
+            <a href="https://github.com/quaat/mdl-racket" target="_blank" rel="noopener noreferrer">
+              GitHub ↗
+            </a>
+          </div>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <slot />
+    </main>
+
+    <footer>
+      <div class="container">
+        Documenting <a href="https://github.com/quaat/mdl-racket">MDL-in-Racket</a> — preserving the
+        original 1970s Zork experience for modern computers.
+      </div>
+    </footer>
+  </body>
+</html>

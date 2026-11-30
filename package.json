@@ -1,0 +1,17 @@
+{
+  "name": "mdl-racket-blog",
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^5.0.0"
+  },
+  "overrides": {
+    "@astrojs/compiler-binding": "0.5.2",
+    "@astrojs/compiler-binding-linux-x64-gnu": "0.5.2"
+  }
+}

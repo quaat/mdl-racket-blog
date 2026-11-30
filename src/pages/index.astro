@@ -1,0 +1,50 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf()
+);
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<BaseLayout title="Home">
+  <section style="margin-bottom: 3rem;">
+    <h1>Reviving the Original Zork</h1>
+    <p>
+      <strong>MDL-in-Racket</strong> is an open-source preservation project that brings the 1970s
+      MDL programming language to modern computers—making it possible to run the original MIT
+      mainframe <em>Zork</em> gamefiles directly, without needing a vintage mainframe emulator.
+    </p>
+    <p>
+      <a href="https://github.com/quaat/mdl-racket">Explore the repository on GitHub →</a>
+    </p>
+  </section>
+
+  <section>
+    <h2>Articles &amp; Guides</h2>
+    <ul style="list-style: none; padding: 0; margin: 1.5rem 0 0;">
+      {
+        posts.map((post) => (
+          <li style="padding: 1.25rem 0; border-top: 1px solid var(--border);">
+            <div class="meta" style="margin-bottom: 0.35rem;">
+              <span class="tag">{post.data.tag}</span>
+              <time datetime={post.data.pubDate.toISOString()}>
+                {post.data.pubDate.toLocaleDateString('en-US', {
+                  year: 'numeric',
+                  month: 'long',
+                  day: 'numeric',
+                })}
+              </time>
+            </div>
+            <h3 style="margin: 0.25rem 0 0.5rem;">
+              <a href={`${base}/posts/${post.id}`}>{post.data.title}</a>
+            </h3>
+            <p style="margin: 0; color: var(--muted);">{post.data.description}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>
